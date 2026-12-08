@@ -14,9 +14,10 @@ function clearError() {
   box.classList.remove('show');
 }
 
-// 文件名里的空白和路径符号换掉，防路径异常；中文保留
-function safeName(name) {
-  return name.replace(/\s+/g, '_').replace(/[\\/:*?"<>|#]+/g, '_');
+// 从原文件名取最后一段后缀转小写；取不到默认 bin（后面白名单会拦住它）
+function fileExt(name) {
+  const i = name.lastIndexOf('.');
+  return i >= 0 && i < name.length - 1 ? name.slice(i + 1).toLowerCase() : 'bin';
 }
 
 let me = null;
@@ -52,20 +53,21 @@ document.getElementById('upload-form').addEventListener('submit', async (ev) => 
   if (!title) return showError('请填写资料名称');
   if (!file) return showError('请选择要上传的文件');
 
-  // 大小与类型白名单校验，报错说清楚
+  // 大小与类型白名单校验，不合规直接报错、不发起上传
   if (file.size > SIZE_LIMIT) {
     return showError(`文件超过 20MB 限制（这个文件 ${(file.size / 1024 / 1024).toFixed(1)}MB）`);
   }
-  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  const ext = fileExt(file.name);
   if (!ALLOWED_EXT.includes(ext)) {
-    return showError(`只支持 ${ALLOWED_EXT.join(' / ')} 格式，收到的是 .${ext || '无后缀'}`);
+    return showError(`只支持 ${ALLOWED_EXT.join(' / ')} 格式，收到的是 .${ext === 'bin' ? '无后缀' : ext}`);
   }
 
   const btn = document.getElementById('upload-btn');
   btn.disabled = true;
   btn.textContent = '上传中…';
 
-  const path = `${me.id}/${Date.now()}-${safeName(file.name)}`;
+  // Storage 的 key 只接受 ASCII，路径用 时间戳.后缀；中文名只写进 file_name，下载时由接口回显
+  const path = `${me.id}/${Date.now()}.${ext}`;
   const up = await supabaseClient.storage.from('materials').upload(path, file);
   if (up.error) {
     btn.disabled = false;
