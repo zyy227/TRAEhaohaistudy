@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上传资料 · 浩海 study</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="materials.html">资料</a>
+      <span class="nav-later" title="阶段3开放">课程</span>
+      <span class="nav-later" title="阶段4开放">组队</span>
+      <span class="nav-later" title="阶段5开放">互助</span>
+      <a href="my.html">我的</a>
+    </nav>
+  </header>
+
+  <main class="form-page form-page-wide">
+    <h1>上传资料</h1>
+    <form id="upload-form" class="stack-form">
+      <label>资料名称
+        <input id="up-title" type="text" required maxlength="60" placeholder="如：高数第三章课堂例题笔记">
+      </label>
+      <label>资料类型
+        <select id="up-kind" required>
+          <option value="teacher">老师课件</option>
+          <option value="student">学生笔记</option>
+        </select>
+      </label>
+      <label>选择文件
+        <input id="up-file" type="file" required
+          accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.png">
+      </label>
+      <label>所属课程（可选）
+        <select id="up-course" disabled>
+          <option>课程中心阶段3开放后再选</option>
+        </select>
+      </label>
+      <p class="field-hint">限 20MB，支持 pdf / doc / docx / ppt / pptx / jpg / png。先存为草稿，本人可见，发布后才对大家开放。</p>
+      <p id="upload-error" class="form-error"></p>
+      <p id="upload-msg" class="form-msg"></p>
+      <button type="submit" id="upload-btn">保存为草稿</button>
+    </form>
+    <p class="form-footnote"><a href="materials.html">← 返回资料列表</a></p>
+  </main>
+
+  <footer class="site-footer">
+    浩海 Study · 学生自建学习资料站 · 开发：浩海study开发团队
+  </footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>
