@@ -32,3 +32,12 @@ create policy "本人可改自己资料" on profiles
 
 -- invite_codes 不开任何策略：只允许服务端（service_role）读
 alter table invite_codes enable row level security;
+
+-- 授权语句（阶段1时手动在控制台补过，这里补记进迁移文件）
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant select on all tables in schema public to anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant select on tables to anon;
+alter default privileges in schema public grant all on tables to authenticated;
