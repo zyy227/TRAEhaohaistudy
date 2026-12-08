@@ -1,0 +1,42 @@
+// 全站公共配置与 Supabase 客户端
+// 下面两个值换成 Supabase 控制台 Settings → API 里的 Project URL 和 anon key
+// （anon 是 publishable key，可以放前端；service_role 永远不出现这里）
+const SITE = {
+  supabaseUrl: 'https://iqxqptowpvckokkpyoca.supabase.co/rest/v1/',
+  supabaseAnonKey: 'sb_publishable_TYN5em67_wW2rcMCZpfjQw_ilKGh7-r',
+  // 校园认证的邮箱域名后缀，命中即视为认证（邀请码认证在注册时已写入库）
+  schoolEmailDomain: '.edu.cn',
+};
+
+// 没填配置时不建客户端，页面脚本据此给出提示而不是白屏
+const siteConfigured = /^https?:\/\//.test(SITE.supabaseUrl)
+  && SITE.supabaseAnonKey
+  && !SITE.supabaseAnonKey.startsWith('REPLACE');
+
+const supabaseClient = siteConfigured
+  ? window.supabase.createClient(SITE.supabaseUrl, SITE.supabaseAnonKey)
+  : null;
+
+async function currentUser() {
+  const { data } = await supabaseClient.auth.getUser();
+  return data.user || null;
+}
+
+async function currentProfile(userId) {
+  const { data } = await supabaseClient.from('profiles').select('*').eq('id', userId).maybeSingle();
+  return data;
+}
+
+// 校园认证：库里的 verified 标记，或邮箱后缀命中学校域名
+function isCampusVerified(profile, email) {
+  if (profile && profile.verified) return true;
+  if (email && SITE.schoolEmailDomain && email.toLowerCase().endsWith(SITE.schoolEmailDomain)) return true;
+  return false;
+}
+
+// 页面里要短文本的地方统一从这里取
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}

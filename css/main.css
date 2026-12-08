@@ -1,0 +1,167 @@
+/* 浩海 study 全站样式：深蓝主色、细边卡片、平实排版 */
+:root {
+  --ink-deep: #0f2a44;
+  --ink-main: #1a3c63;
+  --ink-soft: #51637a;
+  --paper: #f6f8fb;
+  --line: rgba(20, 38, 63, .08);
+  --warn: #a3412f;
+  --good: #2d6a4f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-deep);
+  background: var(--paper);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: var(--ink-main); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 顶栏 */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 28px;
+  background: var(--ink-deep);
+}
+.site-nav {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.site-nav a, .site-nav span, .nav-auth a { color: #e9eef5; font-size: 15px; }
+.site-nav .nav-now { font-weight: 600; border-bottom: 2px solid #d7e3f2; padding-bottom: 2px; }
+.nav-later { color: #7d93ad; cursor: default; }
+.nav-auth { display: flex; gap: 18px; }
+
+/* 首页 */
+.home-body {
+  padding: 72px 30px 60px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.home-slogan {
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--ink-main);
+  margin: 0 0 14px;
+}
+.home-note {
+  color: var(--ink-soft);
+  margin: 0 0 30px;
+}
+.home-entry { display: flex; gap: 30px; }
+.home-entry a {
+  padding: 9px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(15, 42, 68, .06);
+}
+
+/* 表单页 */
+.form-page {
+  max-width: 430px;
+  width: 100%;
+  margin: 46px auto 60px;
+  padding: 0 20px;
+}
+.form-page h1 {
+  font-size: 24px;
+  color: var(--ink-main);
+  margin: 0 0 20px;
+}
+.stack-form { display: flex; flex-direction: column; gap: 16px; }
+.stack-form label { display: flex; flex-direction: column; gap: 5px; font-size: 14px; color: var(--ink-soft); }
+.stack-form input, .stack-form textarea {
+  font: inherit;
+  padding: 9px 11px;
+  border: 1px solid rgba(20, 38, 63, .22);
+  background: #fff;
+  color: var(--ink-deep);
+}
+.stack-form input:focus { outline: 2px solid rgba(26, 60, 99, .25); outline-offset: 0; }
+.field-hint { color: #8494a8; font-size: 12.5px; line-height: 1.5; }
+.form-error {
+  display: none;
+  margin: 0;
+  color: var(--warn);
+  background: rgba(163, 65, 47, .08);
+  border-left: 3px solid var(--warn);
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.form-error.show { display: block; }
+.form-msg { margin: 0; font-size: 14px; min-height: 1.4em; }
+.form-msg.ok { color: var(--good); }
+.form-msg.bad { color: var(--warn); }
+.form-footnote { margin-top: 18px; font-size: 14px; color: var(--ink-soft); }
+
+button[type="submit"], .ghost-btn {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--ink-main);
+  background: var(--ink-main);
+  color: #fff;
+  padding: 9px 20px;
+  align-self: flex-start;
+}
+button[type="submit"]:hover { background: var(--ink-deep); }
+.ghost-btn { background: transparent; color: var(--ink-main); }
+.ghost-btn:hover { background: rgba(26, 60, 99, .07); }
+
+/* 个人中心 */
+.my-body {
+  max-width: 680px;
+  width: 100%;
+  margin: 40px auto 60px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.my-block {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(15, 42, 68, .05);
+  padding: 20px 24px;
+}
+.my-block:nth-child(odd) { padding-left: 28px; }
+.my-block h2 {
+  font-size: 18px;
+  color: var(--ink-main);
+  margin: 0 0 14px;
+}
+.my-email { color: var(--ink-soft); font-size: 14px; margin: 0 0 14px; }
+.field-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.field-row label { flex: 1 1 140px; }
+.verified-chip {
+  display: inline-block;
+  padding: 3px 12px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  margin: 0 0 10px;
+}
+.verified-chip.ok { color: var(--good); border-color: rgba(45, 106, 79, .35); }
+.empty-note, .contribution-note { color: var(--ink-soft); font-size: 14px; margin: 0; }
+
+/* 页脚 */
+.site-footer {
+  margin-top: auto;
+  padding: 22px 28px;
+  background: var(--ink-deep);
+  color: #93a7bd;
+  font-size: 13.5px;
+  text-align: center;
+}
