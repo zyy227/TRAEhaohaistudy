@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>失物招领 · 浩海 study</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="materials.html">资料</a>
+      <a href="courses.html">课程</a>
+      <a href="teams.html">组队</a>
+      <a class="nav-now" href="lostfound.html">互助</a>
+      <a href="my.html">我的</a>
+    </nav>
+  </header>
+
+  <main class="shelf-body">
+    <div class="shelf-head">
+      <h1>失物招领</h1>
+      <a class="ghost-btn" href="lostfound-post.html">发布失物/拾获</a>
+    </div>
+    <div class="kind-tabs" id="type-tabs">
+      <button class="kind-tab tab-now" data-type="">全部</button>
+      <button class="kind-tab" data-type="lost">丢了东西</button>
+      <button class="kind-tab" data-type="found">捡到东西</button>
+    </div>
+    <div class="lf-grid" id="lf-cards"></div>
+    <p id="lf-note" class="empty-note" hidden></p>
+  </main>
+
+  <footer class="site-footer">
+    浩海 Study · 学生自建学习资料站 · 开发：浩海study开发团队
+  </footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+  <script src="js/lostfound.js"></script>
+</body>
+</html>

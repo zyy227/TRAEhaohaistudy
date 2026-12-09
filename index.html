@@ -13,7 +13,7 @@
       <a href="materials.html">资料</a>
       <a href="courses.html">课程</a>
       <a href="teams.html">组队</a>
-      <span class="nav-later" title="阶段5开放">互助</span>
+      <a href="lostfound.html">互助</a>
       <a href="my.html">我的</a>
     </nav>
     <div class="nav-auth">
@@ -31,8 +31,21 @@
     </div>
   </main>
 
+  <section class="stats-bar" id="stats-bar" aria-label="站点数据">
+    <div class="stat-item"><strong class="stat-num" id="stat-visits">0</strong><span class="stat-label">总访问</span></div>
+    <div class="stat-item"><strong class="stat-num" id="stat-downloads">0</strong><span class="stat-label">资料下载</span></div>
+    <div class="stat-item"><strong class="stat-num" id="stat-ai">0</strong><span class="stat-label">AI 对话</span></div>
+    <div class="stat-item"><strong class="stat-num" id="stat-courses">0</strong><span class="stat-label">课程数</span></div>
+    <div class="stat-item"><strong class="stat-num" id="stat-teams">0</strong><span class="stat-label">组队数</span></div>
+    <div class="stat-item"><strong class="stat-num" id="stat-rate">0%</strong><span class="stat-label">失物找回率</span></div>
+  </section>
+
   <footer class="site-footer">
     浩海 Study · 学生自建学习资料站 · 开发：浩海study开发团队
   </footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+  <script src="js/stats.js"></script>
 </body>
 </html>
