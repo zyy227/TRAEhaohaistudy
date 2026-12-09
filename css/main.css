@@ -646,3 +646,81 @@ button[type="submit"]:hover { background: var(--ink-deep); }
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* ============ 阶段7 · 粒子鲸鱼欢迎层 ============ */
+.welcome-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0f2a44;
+}
+.welcome-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+.welcome-skip {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  background: none;
+  border: none;
+  padding: 8px 16px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, .85);       /* 提亮，不再做成按钮 */
+  cursor: pointer;
+  font-family: inherit;
+}
+.welcome-skip:hover { color: #fff; text-decoration: underline; }
+.welcome-gesture {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  padding: 7px 16px;
+  font-size: 13px;
+  color: #9db8d2;
+  background: rgba(91, 143, 185, .14);
+  border: 1px solid rgba(91, 143, 185, .4);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.welcome-gesture:hover { color: #fff; border-color: rgba(91, 143, 185, .75); }
+.welcome-gesture-tip {
+  position: absolute;
+  right: 22px;
+  bottom: 62px;
+  max-width: 280px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .72);
+  background: rgba(10, 26, 42, .78);
+  border: 1px solid rgba(91, 143, 185, .25);
+  border-radius: 8px;
+  padding: 7px 12px;
+}
+
+/* 页脚「重看欢迎动画」极小链接（仅 index.html 用到） */
+.site-footer { position: relative; }
+.welcome-replay {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: rgba(147, 167, 189, .5);
+}
+.welcome-replay:hover { color: #cdd9e6; text-decoration: none; }
+@media (max-width: 720px) {
+  .welcome-replay {
+    position: static;
+    transform: none;
+    margin-left: 14px;
+  }
+}
