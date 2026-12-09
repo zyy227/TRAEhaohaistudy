@@ -48,9 +48,9 @@
       document.getElementById('st-downloads').textContent   = res.downloads ?? '-';
       document.getElementById('st-teams').textContent       = res.teams ?? '-';
       document.getElementById('st-courses').textContent     = res.courses ?? '-';
-      document.getElementById('st-lost-total').textContent  = res.lost_total ?? '-';
-      document.getElementById('st-lost-resolved').textContent = res.lost_resolved ?? '-';
-      document.getElementById('st-views').textContent       = res.total_views ?? '-';
+      document.getElementById('st-lost-total').textContent  = res.lostTotal ?? '-';
+      document.getElementById('st-lost-resolved').textContent = res.lostResolved ?? '-';
+      document.getElementById('st-views').textContent       = res.visits ?? '-';
     } catch { /* 静默，离线时数字保留 - */ }
   }
 
