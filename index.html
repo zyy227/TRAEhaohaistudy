@@ -7,6 +7,14 @@
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
+  <!-- 阶段7 · 粒子鲸鱼欢迎层（js/welcome.js 控制：已跳过则保持 hidden 且不初始化粒子） -->
+  <div class="welcome-layer" id="welcome-layer" hidden>
+    <canvas id="welcome-canvas" class="welcome-canvas" aria-hidden="true"></canvas>
+    <button type="button" class="welcome-skip" id="welcome-skip">跳过，直接进入</button>
+    <button type="button" class="welcome-gesture" id="welcome-gesture">开启手势模式</button>
+    <div class="welcome-gesture-tip" id="welcome-gesture-tip" hidden></div>
+  </div>
+
   <header class="topbar">
     <nav class="site-nav">
       <a class="nav-now" href="index.html">首页</a>
@@ -43,10 +51,12 @@
 
   <footer class="site-footer">
     浩海 Study · 学生自建学习资料站 · 开发：浩海study开发团队
+    <a href="javascript:void(0)" id="replay-welcome" class="welcome-replay">重看欢迎动画</a>
   </footer>
 
   <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
   <script src="js/app.js"></script>
   <script src="js/stats.js"></script>
+  <script src="js/welcome.js"></script>
 </body>
 </html>
