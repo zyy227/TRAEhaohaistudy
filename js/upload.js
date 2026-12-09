@@ -34,6 +34,26 @@ async function init() {
     return;
   }
   myProfile = await currentProfile(me.id);
+  loadCourseOptions();
+}
+
+// 所属课程下拉：拉过审课程，登录后可选
+async function loadCourseOptions() {
+  const sel = document.getElementById('up-course');
+  const { data, error } = await supabaseClient.from('courses')
+    .select('id, name, teacher')
+    .eq('status', 'approved')
+    .order('name')
+    .limit(500);
+  if (error) {
+    sel.innerHTML = '<option value="">课程加载失败</option>';
+    return;
+  }
+  sel.innerHTML = '<option value="">不关联课程</option>'
+    + (data || []).map((c) =>
+      '<option value="' + c.id + '">' + escapeHtml(c.name) + (c.teacher ? '（' + escapeHtml(c.teacher) + '）' : '') + '</option>'
+    ).join('');
+  sel.disabled = false;
 }
 
 document.getElementById('upload-form').addEventListener('submit', async (ev) => {
@@ -47,6 +67,7 @@ document.getElementById('upload-form').addEventListener('submit', async (ev) => 
 
   const title = document.getElementById('up-title').value.trim();
   const kind = document.getElementById('up-kind').value;
+  const courseVal = document.getElementById('up-course').value;
   const fileInput = document.getElementById('up-file');
   const file = fileInput.files && fileInput.files[0];
 
@@ -81,6 +102,7 @@ document.getElementById('upload-form').addEventListener('submit', async (ev) => 
     file_path: path,
     file_name: file.name,
     file_size: file.size,
+    course_id: courseVal ? Number(courseVal) : null,
     uploader_id: me.id,
     uploader_nickname: myProfile ? myProfile.nickname : '同学',
     status: 'draft',
