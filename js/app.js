@@ -56,3 +56,11 @@ if (supabaseClient) {
     .insert({ path: location.pathname.split('/').pop() || 'index.html' })
     .then(() => {}, () => {});
 }
+
+// PWA Service Worker 注册：只在 https 或 localhost 下注册；失败静默
+if ('serviceWorker' in navigator) {
+  const okHost = /^(https:|http:\/\/localhost|http:\/\/127\.0\.0\.1)/.test(location.href);
+  if (okHost) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}

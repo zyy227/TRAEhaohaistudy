@@ -59,6 +59,15 @@ async function loadMy() {
   document.getElementById('pf-bio').value = myProfile ? myProfile.bio : '';
   renderVerified();
   loadDrafts();
+
+  // 管理员入口：只有 role='admin' 的账号才在"退出登录"前显示
+  if (myProfile && myProfile.role === 'admin') {
+    const sec = document.createElement('section');
+    sec.className = 'my-block admin-entry-block';
+    sec.innerHTML = '<a href="admin.html" class="admin-entry-link">管理后台 →</a>';
+    const logoutSection = document.getElementById('logout-btn').closest('.my-block');
+    logoutSection.parentNode.insertBefore(sec, logoutSection);
+  }
 }
 
 document.getElementById('profile-form').addEventListener('submit', async (ev) => {
