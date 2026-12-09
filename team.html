@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>组队详情 · 浩海 study</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="materials.html">资料</a>
+      <a href="courses.html">课程</a>
+      <a class="nav-now" href="teams.html">组队</a>
+      <span class="nav-later" title="阶段5开放">互助</span>
+      <a href="my.html">我的</a>
+    </nav>
+  </header>
+
+  <main class="detail-body">
+    <section class="detail-card">
+      <p id="td-kind" class="c-college"></p>
+      <h1 id="td-title"></h1>
+      <p id="td-meta" class="m-meta"></p>
+      <p id="td-skills" class="m-meta" hidden></p>
+      <p id="td-desc" class="cd-intro" hidden></p>
+      <p id="td-note" class="empty-note" hidden></p>
+      <p id="td-msg" class="form-msg"></p>
+      <div class="detail-actions">
+        <a class="ghost-btn" href="teams.html">返回组队广场</a>
+        <button id="close-btn" type="button" class="ghost-btn" hidden>关闭组队</button>
+      </div>
+    </section>
+
+    <section class="course-block" id="apply-block" hidden>
+      <h2>申请加入</h2>
+      <p id="apply-note" class="empty-note" hidden></p>
+      <form id="apply-form" class="stack-form" hidden>
+        <label>给队长的一句话
+          <input id="apply-message" type="text" maxlength="60" placeholder="如：我会前端和 PPT，一周能投入 10 小时。">
+        </label>
+        <p id="apply-error" class="form-error"></p>
+        <button type="submit" id="apply-btn">提交申请</button>
+      </form>
+    </section>
+
+    <section class="course-block" id="apps-block" hidden>
+      <h2>收到的申请</h2>
+      <p id="apps-note" class="empty-note" hidden></p>
+      <div id="apps-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    浩海 Study · 学生自建学习资料站 · 开发：浩海study开发团队
+  </footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+  <script src="js/team.js"></script>
+</body>
+</html>

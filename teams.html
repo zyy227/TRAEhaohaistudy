@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>组队广场 · 浩海 study</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="materials.html">资料</a>
+      <a href="courses.html">课程</a>
+      <a class="nav-now" href="teams.html">组队</a>
+      <span class="nav-later" title="阶段5开放">互助</span>
+      <a href="my.html">我的</a>
+    </nav>
+  </header>
+
+  <main class="shelf-body">
+    <div class="shelf-head">
+      <h1>组队广场</h1>
+      <button id="create-toggle" type="button" class="ghost-btn">发组队帖</button>
+    </div>
+
+    <form id="team-create" class="stack-form course-create" hidden>
+      <label>标题
+        <input id="tm-title" type="text" required maxlength="40" placeholder="如：蓝桥杯前端方向还缺两个人">
+      </label>
+      <div class="field-row">
+        <label>类型
+          <select id="tm-type">
+            <option value="competition">比赛</option>
+            <option value="course">课程小组</option>
+            <option value="study">学习搭子</option>
+          </select>
+        </label>
+        <label id="row-competition" hidden>比赛名称
+          <input id="tm-competition" type="text" maxlength="40" placeholder="如：蓝桥杯">
+        </label>
+        <label id="row-course" hidden>关联课程（可选）
+          <select id="tm-course">
+            <option value="">不关联具体课程</option>
+          </select>
+        </label>
+      </div>
+      <label>需要的技能（逗号分隔，可选）
+        <input id="tm-skills" type="text" maxlength="60" placeholder="如：前端, UI, 答辩">
+      </label>
+      <div class="field-row">
+        <label>目标人数（2 到 20，含你自己在内）
+          <input id="tm-target" type="number" min="2" max="20" value="4" required>
+        </label>
+        <label>截止日期
+          <input id="tm-deadline" type="date" required>
+        </label>
+      </div>
+      <label>说明
+        <textarea id="tm-desc" rows="4" maxlength="500" placeholder="组队做什么、现在有几个人、想找什么样的人。"></textarea>
+      </label>
+      <p class="field-hint">发出去后别人在详情页申请，你在详情页里逐条通过或拒绝。</p>
+      <p id="team-error" class="form-error"></p>
+      <p id="team-msg" class="form-msg"></p>
+      <button type="submit" id="team-submit">发布组队帖</button>
+    </form>
+
+    <div class="kind-tabs" id="type-tabs">
+      <button type="button" class="kind-tab tab-now" data-type="">全部</button>
+      <button type="button" class="kind-tab" data-type="competition">比赛</button>
+      <button type="button" class="kind-tab" data-type="course">课程小组</button>
+      <button type="button" class="kind-tab" data-type="study">学习搭子</button>
+    </div>
+
+    <p id="team-note" class="empty-note" hidden></p>
+    <div id="team-cards" class="team-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    浩海 Study · 学生自建学习资料站 · 开发：浩海study开发团队
+  </footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+  <script src="js/teams.js"></script>
+</body>
+</html>
