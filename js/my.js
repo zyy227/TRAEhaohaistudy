@@ -17,7 +17,7 @@ async function loadDrafts() {
   const wrap = document.getElementById('draft-list');
   // 阶段2草稿箱先挂资料；后续阶段攻略、组队帖草稿也加进来
   const { data, error } = await supabaseClient.from('materials')
-    .select('id, title, status, created_at')
+    .select('id, title, status, created_at, note_body')
     .eq('uploader_id', me.id)
     .neq('status', 'published')
     .order('created_at', { ascending: false });
@@ -29,11 +29,13 @@ async function loadDrafts() {
     wrap.innerHTML = '<p class="empty-note">还没有草稿。资料上传后先存这里，发布后才对大家可见。</p>';
     return;
   }
-  wrap.innerHTML = data.map((d) =>
-    '<p class="draft-item"><a href="material.html?id=' + d.id + '">' + escapeHtml(d.title) + '</a>'
-    + '　' + (d.status === 'draft' ? '草稿' : '已下架')
-    + '　' + new Date(d.created_at).toLocaleString('zh-CN', { hour12: false }) + '</p>'
-  ).join('');
+  wrap.innerHTML = data.map((d) => {
+    // AI 笔记草稿没有文件，点进去直接看正文
+    const tag = d.note_body ? '笔记' : (d.status === 'draft' ? '草稿' : '已下架');
+    return '<p class="draft-item"><a href="material.html?id=' + d.id + '">' + escapeHtml(d.title) + '</a>'
+      + '　' + tag
+      + '　' + new Date(d.created_at).toLocaleString('zh-CN', { hour12: false }) + '</p>';
+  }).join('');
 }
 
 async function loadMy() {

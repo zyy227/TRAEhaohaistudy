@@ -10,18 +10,31 @@ function ext(name) {
   return (name.split('.').pop() || '').toLowerCase();
 }
 
+function isNote(m) {
+  return !!(m && m.note_body && m.note_body.trim());
+}
+
 function fillInfo() {
-  const kindLabel = material.kind === 'teacher' ? '老师课件' : '学生笔记';
+  const note = isNote(material);
+  const kindLabel = note ? '笔记' : (material.kind === 'teacher' ? '老师课件' : '学生笔记');
   document.getElementById('dt-kind').textContent = kindLabel;
   document.getElementById('dt-title').textContent = material.title;
-  const size = material.file_size < 1024 * 1024
-    ? Math.max(1, Math.round(material.file_size / 1024)) + ' KB'
-    : (material.file_size / 1024 / 1024).toFixed(1) + ' MB';
-  document.getElementById('dt-meta').textContent =
-    '上传者 ' + material.uploader_nickname
-    + ' · ' + size
-    + ' · 上传于 ' + new Date(material.created_at).toLocaleString('zh-CN', { hour12: false })
-    + ' · 已下载 ' + material.download_count + ' 次 · ' + material.file_name;
+  let meta;
+  if (note) {
+    // AI 笔记：没有文件，只有正文
+    meta = '上传者 ' + material.uploader_nickname
+      + ' · 保存于 ' + new Date(material.created_at).toLocaleString('zh-CN', { hour12: false })
+      + ' · AI 生成的文字笔记';
+  } else {
+    const size = material.file_size < 1024 * 1024
+      ? Math.max(1, Math.round(material.file_size / 1024)) + ' KB'
+      : (material.file_size / 1024 / 1024).toFixed(1) + ' MB';
+    meta = '上传者 ' + material.uploader_nickname
+      + ' · ' + size
+      + ' · 上传于 ' + new Date(material.created_at).toLocaleString('zh-CN', { hour12: false })
+      + ' · 已下载 ' + material.download_count + ' 次 · ' + material.file_name;
+  }
+  document.getElementById('dt-meta').textContent = meta;
 
   const state = document.getElementById('dt-state');
   const publishBtn = document.getElementById('publish-btn');
@@ -42,6 +55,16 @@ function fillInfo() {
 
 async function showPreview() {
   const box = document.getElementById('preview-box');
+  // AI 笔记：正文直接渲染（保留换行），没有文件预览和下载
+  if (isNote(material)) {
+    box.innerHTML = '';
+    const body = document.createElement('div');
+    body.className = 'note-body';
+    body.textContent = material.note_body;
+    box.appendChild(body);
+    document.getElementById('download-btn').hidden = true;
+    return;
+  }
   const e = ext(material.file_name);
   if (!PREVIEWABLE.includes(e)) {
     box.innerHTML = '<p class="empty-note">' + OFFICE_NOTE + '</p>';
