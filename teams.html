@@ -13,7 +13,7 @@
       <a href="materials.html">资料</a>
       <a href="courses.html">课程</a>
       <a class="nav-now" href="teams.html">组队</a>
-      <span class="nav-later" title="阶段5开放">互助</span>
+      <a href="lostfound.html">互助</a>
       <a href="my.html">我的</a>
     </nav>
   </header>
@@ -39,10 +39,11 @@
         <label id="row-competition" hidden>比赛名称
           <input id="tm-competition" type="text" maxlength="40" placeholder="如：蓝桥杯">
         </label>
-        <label id="row-course" hidden>关联课程（可选）
+        <label id="row-course">关联课程（可选）
           <select id="tm-course">
             <option value="">不关联具体课程</option>
           </select>
+          <span class="field-hint" id="course-hint">只有课程小组可以关联课程</span>
         </label>
       </div>
       <label>需要的技能（逗号分隔，可选）
