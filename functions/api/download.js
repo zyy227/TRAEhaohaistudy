@@ -79,6 +79,19 @@ export const onRequestPost = async (context) => {
       headers: { ...serviceHeaders, Prefer: 'return=minimal' },
       body: JSON.stringify({ download_count: (row.download_count || 0) + 1 }),
     });
+
+    // 站点看板的下载总数 +1（site_stats 单行计数器，只有 service_role 碰得到）
+    const statsResp = await fetch(`${base}/rest/v1/site_stats?id=eq.1&select=downloads`, {
+      headers: serviceHeaders,
+    });
+    const statsRows = statsResp.ok ? await statsResp.json() : [];
+    if (statsRows.length) {
+      await fetch(`${base}/rest/v1/site_stats?id=eq.1`, {
+        method: 'PATCH',
+        headers: { ...serviceHeaders, Prefer: 'return=minimal' },
+        body: JSON.stringify({ downloads: (statsRows[0].downloads || 0) + 1 }),
+      });
+    }
   }
 
   return json(200, { url, fileName: row.file_name });
