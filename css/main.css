@@ -724,3 +724,141 @@ button[type="submit"]:hover { background: var(--ink-deep); }
     margin-left: 14px;
   }
 }
+
+/* ================================================================
+   管理后台（admin.html）
+   ================================================================ */
+.admin-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+.admin-block {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+.admin-block h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  color: var(--ink-deep);
+}
+
+/* 顶部统计卡片 */
+.admin-stats-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+@media (max-width: 800px) {
+  .admin-stats-row { grid-template-columns: repeat(3, 1fr); }
+}
+.stat-card {
+  background: #f3f6fb;
+  border-radius: 8px;
+  padding: 14px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-num { font-size: 22px; font-weight: 700; color: var(--ink-deep); }
+.stat-label { font-size: 12px; color: var(--ink-soft); }
+
+/* 标签页切换 */
+.admin-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.tab-btn {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--ink-deep); }
+.tab-btn.active {
+  color: var(--ink-deep);
+  border-bottom-color: var(--ink-main);
+  font-weight: 600;
+}
+
+/* 表格 */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.admin-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: #f3f6fb;
+  color: var(--ink-soft);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+.admin-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.admin-table tr:hover td { background: #fafbfe; }
+
+/* 状态徽章 */
+.status-chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #fff;
+}
+
+/* 操作按钮 */
+.action-btn {
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  color: #fff;
+}
+.hide-btn { background: #a3412f; }
+.hide-btn:hover:not(:disabled) { background: #8a3625; }
+.restore-btn { background: #2d6a4f; }
+.restore-btn:hover:not(:disabled) { background: #22513c; }
+.action-btn:disabled { opacity: 0.5; cursor: default; }
+.text-muted { color: var(--ink-soft); font-size: 13px; }
+
+/* 加载更多 */
+.load-more {
+  display: block;
+  margin: 16px auto 0;
+  padding: 8px 24px;
+  background: transparent;
+  border: 1px solid var(--ink-main);
+  color: var(--ink-main);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.load-more:hover { background: var(--ink-main); color: #fff; }
+
+/* 我的页面的管理员入口 */
+.admin-entry-link {
+  display: inline-block;
+  padding: 8px 20px;
+  background: var(--ink-deep);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.admin-entry-link:hover { background: var(--ink-main); }
