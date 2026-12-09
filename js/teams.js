@@ -77,12 +77,13 @@ document.getElementById('create-toggle').addEventListener('click', () => {
   if (!form.hidden) document.getElementById('tm-title').focus();
 });
 
-// 类型切换：比赛才填比赛名，课程小组才选课程
-document.getElementById('tm-type').addEventListener('change', (ev) => {
-  const type = ev.target.value;
+// 类型切换：比赛才填比赛名；关联课程只有课程小组能用，其余类型禁用置灰防止误以为关联上了
+function syncTypeFields(type) {
   document.getElementById('row-competition').hidden = type !== 'competition';
-  document.getElementById('row-course').hidden = type !== 'course';
-});
+  document.getElementById('tm-course').disabled = type !== 'course';
+  document.getElementById('course-hint').hidden = type === 'course';
+}
+document.getElementById('tm-type').addEventListener('change', (ev) => syncTypeFields(ev.target.value));
 
 async function loadCourseOptions() {
   const { data } = await supabaseClient.from('courses')
@@ -176,6 +177,7 @@ async function init() {
     return;
   }
   myId = user.id;
+  syncTypeFields(document.getElementById('tm-type').value);   // 首次进页面按默认类型同步一次
   loadTeams();
   loadCourseOptions();
 }

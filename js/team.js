@@ -8,6 +8,19 @@ let team = null;
 let myId = null;
 let myApplication = null;
 
+// 接口报错统一翻译成用户能懂的中文，原始报错只进 console 方便排查
+function friendlyError(error, fallback) {
+  if (!error) return fallback;
+  console.error('[team.js]', error.code || '', error.message || error);
+  const code = error.code || '';
+  const msg = String(error.message || '');
+  if (code === '23505' || /duplicate key/i.test(msg)) return '你已经申请过这个组队帖了';
+  if (code === '42501' || /row-level security/i.test(msg)) return '这个帖子现在不能申请了';
+  if (/已满/.test(msg)) return '队伍已经招满了';
+  if (/已关闭/.test(msg)) return '该组队帖已经关闭了';
+  return fallback;
+}
+
 function fillInfo() {
   const kindLine = TYPE_LABEL[team.type]
     + (team.type === 'competition' && team.competition_name ? ' · ' + team.competition_name : '');
@@ -30,43 +43,58 @@ function fillInfo() {
   document.title = team.title + ' · 浩海 study';
 }
 
-// 申请入口只在"能申请"时出现，其余情况给一句明确说明
+// 申请入口按状态渲染，只有"确实能申请"才出表单
 async function renderApply() {
   const block = document.getElementById('apply-block');
   const note = document.getElementById('apply-note');
   const form = document.getElementById('apply-form');
   const closeBtn = document.getElementById('close-btn');
 
+  // 队长不出现申请框，申请列表由 renderApps 渲染
   if (team.captain_id === myId) {
     closeBtn.hidden = team.status !== 'open';
     return;
   }
   closeBtn.hidden = true;
+  block.hidden = false;
 
-  let reason = '';
-  if (team.status === 'closed') reason = '该组队帖已关闭，不再收申请。';
-  else if (team.deadline < todayStr()) reason = '已截止，不能再申请。';
-  else if (team.confirmed_size >= team.target_size) reason = '队伍已满，不能再申请。';
+  const showNote = (text) => {
+    form.hidden = true;
+    note.hidden = false;
+    note.textContent = text;
+  };
 
-  // 查自己有没有申请过（RLS 保证只能看到自己的）
-  const { data } = await supabaseClient.from('team_applications')
+  // 先查自己在这个帖的申请记录（RLS 只放行自己的和队长的）
+  // 这条查询出错时状态未知，绝不能显示表单，否则会诱导用户提交注定失败的请求
+  const { data, error } = await supabaseClient.from('team_applications')
     .select('*').eq('team_id', teamId).eq('applicant_id', myId).maybeSingle();
   myApplication = data || null;
+  if (error) {
+    showNote('申请状态读取失败，请刷新页面重试。');
+    return;
+  }
 
-  block.hidden = false;
-  if (myApplication) {
-    form.hidden = true;
-    note.hidden = false;
-    note.textContent = '你已申请过：' + APP_LABEL[myApplication.status]
-      + (myApplication.status === 'accepted' ? '，联系队长入队吧。' : '。');
+  if (myApplication && myApplication.status === 'accepted') {
+    showNote('你已加入该队伍，联系队长入队吧。');
     return;
   }
-  if (reason) {
-    form.hidden = true;
-    note.hidden = false;
-    note.textContent = reason;
+  if (team.status === 'closed' || team.deadline < todayStr()) {
+    showNote('招募已结束，不能申请了。');
     return;
   }
+  if (myApplication && myApplication.status === 'pending') {
+    showNote('你已申请过，等队长处理。');
+    return;
+  }
+  if (myApplication && myApplication.status === 'rejected') {
+    showNote('你的申请未通过，可以去找找别的队伍。');
+    return;
+  }
+  if (team.confirmed_size >= team.target_size) {
+    showNote('队伍已经招满了，不能再申请。');
+    return;
+  }
+
   note.hidden = true;
   form.hidden = false;
 }
@@ -88,9 +116,7 @@ document.getElementById('apply-form').addEventListener('submit', async (ev) => {
   btn.disabled = false;
 
   if (error) {
-    // 唯一索引拦重复申请；RLS 拦其余边界，统一翻译成人话
-    if (error.code === '23505') err.textContent = '你已经申请过这个组队帖了。';
-    else err.textContent = '申请失败：' + error.message;
+    err.textContent = friendlyError(error, '申请失败，请稍后再试');
     err.classList.add('show');
     return;
   }
@@ -109,7 +135,8 @@ async function renderApps() {
   const { data, error } = await supabaseClient.from('team_applications')
     .select('*').eq('team_id', teamId).order('created_at');
   if (error) {
-    box.innerHTML = '<p class="empty-note">申请读取失败：' + escapeHtml(error.message) + '</p>';
+    friendlyError(error, '');
+    box.innerHTML = '<p class="empty-note">申请列表读取失败，请刷新页面重试。</p>';
     return;
   }
   box.innerHTML = '';
@@ -149,7 +176,8 @@ document.getElementById('apps-list').addEventListener('click', async (ev) => {
 
   if (error) {
     btn.disabled = false;
-    msg.textContent = (accept ? '通过失败：' : '拒绝失败：') + error.message;
+    msg.textContent = (accept ? '通过失败：' : '拒绝失败：')
+      + friendlyError(error, '操作失败，请稍后再试');
     msg.className = 'form-msg bad';
     return;
   }
@@ -171,7 +199,7 @@ document.getElementById('close-btn').addEventListener('click', async () => {
     .update({ status: 'closed' }).eq('id', teamId);
   btn.disabled = false;
   if (error) {
-    msg.textContent = '关闭失败：' + error.message;
+    msg.textContent = '关闭失败：' + friendlyError(error, '请稍后再试');
     msg.className = 'form-msg bad';
     return;
   }
@@ -186,6 +214,7 @@ async function loadTeam() {
     .select('*, courses(name)').eq('id', teamId).maybeSingle();
   const note = document.getElementById('td-note');
   if (error || !data) {
+    if (error) console.error('[team.js]', error.code || '', error.message || error);
     document.getElementById('td-title').textContent = '组队帖';
     note.hidden = false;
     note.textContent = '组队帖不存在，或已被删除。';
