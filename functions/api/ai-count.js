@@ -18,6 +18,7 @@ export const onRequestPost = async (context) => {
   const serviceHeaders = {
     apikey: SUPABASE_SERVICE_ROLE_KEY,
     Authorization: 'Bearer ' + SUPABASE_SERVICE_ROLE_KEY,
+    'Content-Type': 'application/json',
   };
 
   // 读当前值
