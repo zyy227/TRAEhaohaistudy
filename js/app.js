@@ -47,3 +47,12 @@ function escapeHtml(str) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
+
+// 访问计数：每个页面加载往 page_views 写一条（页面路径 + 时间），匿名也计。
+// 总访问不直接改计数器，由 /api/stats 聚合算出，避免并发写冲突。
+// 写失败静默，计数不影响页面功能。
+if (supabaseClient) {
+  supabaseClient.from('page_views')
+    .insert({ path: location.pathname.split('/').pop() || 'index.html' })
+    .then(() => {}, () => {});
+}
