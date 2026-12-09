@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>bezier bbox test</title></head>
+<body>
+<pre id="out"></pre>
+<script>
+var OW=1280,OH=720;
+var c=document.createElement('canvas');
+c.width=OW;c.height=OH;
+var g=c.getContext('2d');
+g.fillStyle='#fff';
+g.beginPath();
+g.moveTo(220,350);
+// 把 v5 drawWhale 的 17 段 bezierCurveTo 原样抄过来
+g.bezierCurveTo(210,406,220,469,240,487);
+g.bezierCurveTo(270,507,320,529,380,543);
+g.bezierCurveTo(460,563,540,574,620,581);
+g.bezierCurveTo(700,591,790,596,880,599);
+g.bezierCurveTo(960,599,1035,594,1100,588);
+g.bezierCurveTo(1132,577,1156,553,1170,529);
+g.bezierCurveTo(1185,553,1208,577,1232,588);
+g.bezierCurveTo(1212,577,1185,546,1160,521);
+g.bezierCurveTo(1172,504,1190,476,1210,441);
+g.bezierCurveTo(1185,473,1160,501,1152,511);
+g.bezierCurveTo(1138,487,1112,459,1078,434);
+g.bezierCurveTo(1035,414,980,403,920,395);
+g.bezierCurveTo(860,385,790,371,736,357);
+g.bezierCurveTo(728,325,715,280,690,231);
+g.bezierCurveTo(672,266,650,308,620,378);
+g.bezierCurveTo(580,347,520,308,440,280);
+g.bezierCurveTo(320,252,220,322,220,350);
+g.closePath();
+g.fill();
+
+var d=g.getImageData(0,0,OW,OH).data;
+var mnx=OW,mxx=-1,mny=OH,mxy=-1;
+var controlMaxY=0;
+var controlMinY=OH;
+// 检查所有 bezier 段的控制点 y
+var ctrls=[350,406,469,487,507,529,543,563,574,581,591,596,599,599,594,588,577,553,529,553,577,588,577,546,521,504,476,441,473,501,511,487,459,434,414,403,395,385,371,357,325,280,231,266,308,378,347,308,280,252,322,350];
+ctrls.forEach(function(y){if(y>controlMaxY)controlMaxY=y;if(y<controlMinY)controlMinY=y;});
+
+for(var y=0;y<OH;y++)for(var x=0;x<OW;x++){
+  if(d[(y*OW+x)*4+3]>128){
+    if(x<mnx)mnx=x;if(x>mxx)mxx=x;
+    if(y<mny)mny=y;if(y>mxy)mxy=y;
+  }
+}
+
+var out="Control y range: ["+controlMinY+","+controlMaxY+"]\n";
+out+="Actual pixel bbox: x["+mnx+","+mxx+"] y["+mny+","+mxy+"]\n";
+out+="Size: "+(mxx-mnx)+"x"+(mxy-mny)+"\n";
+out+="Center: "+((mnx+mxx)/2|0)+","+((mny+mxy)/2|0)+"\n";
+document.getElementById('out').textContent=out;
+</script>
+</body></html>
