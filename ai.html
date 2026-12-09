@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 助手 · 浩海 study</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="site-nav">
+      <a href="index.html">首页</a>
+      <a href="materials.html">资料</a>
+      <a href="courses.html">课程</a>
+      <a href="teams.html">组队</a>
+      <a href="lostfound.html">互助</a>
+      <a class="nav-now" href="ai.html">AI 助手</a>
+      <a href="my.html">我的</a>
+    </nav>
+  </header>
+
+  <main class="ai-layout">
+    <aside class="ai-side">
+      <h1>AI 助手</h1>
+      <p class="ai-side-hint">选一个场景，提示词会填进下面的输入框，补充你的内容后发送。</p>
+      <div class="ai-preset">
+        <button class="preset-btn" type="button" data-preset="summarize">总结资料</button>
+        <button class="preset-btn" type="button" data-preset="explain">通俗解释</button>
+        <button class="preset-btn" type="button" data-preset="contest">推荐竞赛</button>
+        <button class="preset-btn" type="button" data-preset="note">生成笔记</button>
+      </div>
+      <div class="ai-side-foot">
+        <button id="ai-open-settings" class="ghost-btn" type="button">API 设置</button>
+      </div>
+    </aside>
+
+    <section class="ai-chat">
+      <div class="ai-msgs" id="ai-msgs">
+        <p class="ai-empty-note">还没有对话。先在左侧选一个场景，或在下面直接提问。</p>
+      </div>
+      <div class="ai-input-row">
+        <textarea id="ai-input" placeholder="输入你的问题…（Ctrl+Enter 发送）"></textarea>
+        <button id="ai-send" class="ai-send-btn" type="button">发送</button>
+      </div>
+      <p id="ai-status" class="form-msg ai-status"></p>
+    </section>
+  </main>
+
+  <!-- API 设置面板：Key 只存本机 localStorage -->
+  <div class="ai-mask" id="ai-mask" hidden>
+    <form id="ai-settings-form" class="ai-panel stack-form">
+      <h2>API 设置</h2>
+      <label>API Key（硅基流动）
+        <input id="ai-key-input" type="password" autocomplete="off" placeholder="sk-开头，在硅基流动控制台获取">
+      </label>
+      <label>模型
+        <select id="ai-model-select">
+          <option value="Qwen/Qwen2.5-7B-Instruct">Qwen2.5-7B-Instruct（默认）</option>
+          <option value="THUDM/GLM-4-9B-Chat">GLM-4-9B-Chat</option>
+          <option value="Qwen/Qwen3-8B">Qwen3-8B</option>
+        </select>
+      </label>
+      <p class="field-hint">Key 只存在这台设备的浏览器里，不会上传到服务器。没有 Key？去 cloud.siliconflow.cn 免费注册一个。</p>
+      <p id="ai-settings-msg" class="form-msg"></p>
+      <div class="ai-panel-ops">
+        <button type="submit">保存</button>
+        <button type="button" id="ai-settings-close" class="ghost-btn">关闭</button>
+      </div>
+    </form>
+  </div>
+
+  <footer class="site-footer">
+    浩海 Study · 学生自建学习资料站 · 开发：浩海study开发团队
+  </footer>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ai.js"></script>
+</body>
+</html>
