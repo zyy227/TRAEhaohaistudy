@@ -387,9 +387,9 @@
   /* ------------------------------------------------------------
    * 5. 手势模式
    * ------------------------------------------------------------ */
-  var MP_VER = '0.10.14';
-  var MP_BASE = 'https://unpkg.com/@mediapipe/tasks-vision@' + MP_VER;
-  var MODEL_URL = 'https://unpkg.com/ptmaker-vision-models@1.1.0/hand_landmarker.task';
+  // 本地资源（assets/mediapipe/ 目录结构保持原样：vision_bundle.mjs + wasm/ + hand_landmarker.task）
+  var MP_BASE = '/assets/mediapipe';
+  var MODEL_URL = '/assets/mediapipe/hand_landmarker.task';
 
   var gesture = { state: 'off', landmarker: null, video: null, stream: null };
   var lastVideoTime = -1, lastDetectTs = 0;
@@ -437,9 +437,9 @@
   function startGesture() {
     if (gesture.state !== 'off') return;
     gesture.state = 'loading';
-    gestureBtn.textContent = '加载中…';
-    showGestureTip('正在加载手势模型（约 8MB，稍等）…');
-    Promise.all([withTimeout(loadVision(), 10000), withTimeout(openCamera(), 10000)])
+    gestureBtn.textContent = '正在加载手势模型…';
+    showGestureTip('首次加载约 16MB，请稍等');
+    Promise.all([withTimeout(loadVision(), 45000), withTimeout(openCamera(), 15000)])
       .then(function (res) {
         if (destroyed) { releaseCamera(); return; }
         gesture.landmarker = res[0]; gesture.video = res[1];
