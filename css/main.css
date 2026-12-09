@@ -474,3 +474,175 @@ button[type="submit"]:hover { background: var(--ink-deep); }
 @media (max-width: 720px) {
   .stats-bar { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ============ AI 助手 ============ */
+.ai-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  padding: 22px 28px;
+}
+.ai-side {
+  width: 260px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ai-side h1 { font-size: 22px; color: var(--ink-main); margin: 0; }
+.ai-side-hint { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+.ai-preset { display: flex; flex-direction: column; gap: 10px; }
+.preset-btn {
+  font: inherit;
+  font-size: 14.5px;
+  text-align: left;
+  cursor: pointer;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink-deep);
+  box-shadow: 0 1px 4px rgba(15, 42, 68, .05);
+}
+.preset-btn:hover { border-color: var(--ink-main); color: var(--ink-main); }
+.ai-side-foot { margin-top: auto; }
+
+/* 对话区 */
+.ai-chat {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(15, 42, 68, .05);
+}
+.ai-msgs {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ai-row { display: flex; }
+.ai-row.me { justify-content: flex-end; }
+.bubble-wrap {
+  max-width: 78%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ai-row.ai .bubble-wrap { align-items: flex-start; }
+.bubble {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ai-row.me .bubble {
+  background: var(--ink-main);
+  border-color: var(--ink-main);
+  color: #fff;
+}
+.note-save-btn { align-self: flex-start; }
+.ai-empty-note { color: var(--ink-soft); font-size: 14px; margin: 0; }
+.ai-input-row {
+  border-top: 1px solid var(--line);
+  padding: 12px 16px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+#ai-input {
+  flex: 1;
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 11px;
+  border: 1px solid rgba(20, 38, 63, .22);
+  background: #fff;
+  color: var(--ink-deep);
+  resize: vertical;
+  min-height: 56px;
+  max-height: 200px;
+}
+#ai-input:focus { outline: 2px solid rgba(26, 60, 99, .25); outline-offset: 0; }
+.ai-send-btn {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--ink-main);
+  background: var(--ink-main);
+  color: #fff;
+  padding: 10px 22px;
+}
+.ai-send-btn:hover { background: var(--ink-deep); }
+.ai-status { padding: 0 16px 12px; }
+
+/* API 设置面板 */
+.ai-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 42, 68, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 60;
+}
+.ai-mask[hidden] { display: none; }
+.ai-panel {
+  width: min(430px, 100%);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 40px rgba(15, 42, 68, .25);
+  padding: 24px 26px;
+}
+.ai-panel h2 { font-size: 19px; color: var(--ink-main); margin: 0 0 16px; }
+.ai-panel-ops { display: flex; gap: 12px; }
+
+/* 手机：左栏收成顶部横排四个小按钮，对话区占满屏 */
+@media (max-width: 767px) {
+  .ai-layout {
+    flex-direction: column;
+    padding: 14px 12px 18px;
+    gap: 12px;
+  }
+  .ai-side {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ai-side h1 { font-size: 17px; }
+  .ai-side-hint { display: none; }
+  .ai-preset {
+    flex-direction: row;
+    flex: 1;
+    gap: 8px;
+  }
+  .preset-btn {
+    flex: 1;
+    padding: 7px 6px;
+    font-size: 13px;
+    text-align: center;
+    box-shadow: none;
+  }
+  .ai-side-foot { margin: 0; }
+  .ai-side-foot .ghost-btn { padding: 7px 12px; font-size: 13px; }
+  .bubble-wrap { max-width: 88%; }
+}
+
+/* ============ AI 笔记详情 ============ */
+.note-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
