@@ -1,7 +1,7 @@
 // Service Worker：预缓存核心静态资源 + 离线 fallback
 // 绝对不要缓存 /api/ 开头的请求；以后每次改前端递增 CACHE_VERSION
 
-const CACHE_VERSION = 'haoai-v1';
+const CACHE_VERSION = 'haoai-v2';
 const STATIC_CACHE = `static-${CACHE_VERSION}`;
 
 // 预缓存（install 阶段就下载好，这些 URL 必须相对站根可访问）
