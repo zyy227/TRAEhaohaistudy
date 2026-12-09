@@ -34,6 +34,13 @@ function isCampusVerified(profile, email) {
   return false;
 }
 
+// 本地日期转 yyyy-mm-dd（ISO 格式可直接比字符串），组队页判断截止用
+function todayStr() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+
 // 页面里要短文本的地方统一从这里取
 function escapeHtml(str) {
   return String(str == null ? '' : str)

@@ -143,6 +143,37 @@ document.getElementById('review-form').addEventListener('submit', async (ev) => 
   loadReviews();
 });
 
+// 这门课正在招募的组队帖：只看 open 的，关闭的不出现
+async function loadTeams() {
+  const box = document.getElementById('cd-teams');
+  const { data, error } = await supabaseClient.from('teams')
+    .select('id, title, type, confirmed_size, target_size, deadline')
+    .eq('course_id', courseId)
+    .eq('status', 'open')
+    .order('deadline', { ascending: true })
+    .limit(20);
+  if (error) {
+    box.innerHTML = '<p class="empty-note">组队读取失败：' + escapeHtml(error.message)
+      + '（若提示表不存在，先在 Supabase 执行 004_teams.sql）</p>';
+    return;
+  }
+  if (!data.length) {
+    box.innerHTML = '<p class="empty-note">这门课暂时没有正在进行的组队，去 <a href="teams.html">组队广场</a> 看看别的，或发一个新帖。</p>';
+    return;
+  }
+  box.innerHTML = '';
+  for (const t of data) {
+    const row = document.createElement('a');
+    row.className = 'course-material-row';
+    row.href = 'team.html?id=' + t.id;
+    row.innerHTML =
+      '<span class="m-kind">' + (t.type === 'competition' ? '比赛' : (t.type === 'course' ? '课程小组' : '学习搭子')) + '</span>'
+      + '<span class="row-title">' + escapeHtml(t.title) + '</span>'
+      + '<span class="row-meta">' + t.confirmed_size + ' / ' + t.target_size + ' 人 · 截止 ' + escapeHtml(t.deadline) + '</span>';
+    box.appendChild(row);
+  }
+}
+
 async function init() {
   if (!supabaseClient) {
     document.querySelector('.detail-body').innerHTML =
@@ -175,6 +206,7 @@ async function init() {
   loadMaterials();
   loadReviews();
   loadMyReview();
+  loadTeams();
 }
 
 init();
