@@ -244,6 +244,91 @@ button[type="submit"]:hover { background: var(--ink-deep); }
 }
 .preview-img { display: block; max-width: 100%; max-height: 72vh; margin: 0 auto; }
 
+/* 课程中心 */
+.stack-form textarea:focus { outline: 2px solid rgba(26, 60, 99, .25); outline-offset: 0; }
+.course-create {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(15, 42, 68, .05);
+  padding: 20px 24px;
+  margin-bottom: 26px;
+}
+.course-filter {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.course-filter select, .course-filter input {
+  font: inherit;
+  font-size: 14.5px;
+  padding: 7px 11px;
+  border: 1px solid rgba(20, 38, 63, .22);
+  background: #fff;
+  color: var(--ink-deep);
+}
+.course-filter input { flex: 1 1 220px; }
+
+/* 课程卡：双列网格、内边距一张一弛，和资料卡的单列紧凑错开 */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 26px 22px;
+}
+.course-card {
+  display: block;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(15, 42, 68, .05);
+  padding: 15px 18px;
+}
+.course-card:nth-child(odd) { padding: 19px 22px; }
+.course-card:nth-child(3n) { padding: 15px 20px 18px; }
+.course-card h3 { font-size: 17px; margin: 4px 0 6px; color: var(--ink-deep); }
+.c-college { margin: 0; font-size: 12.5px; color: var(--ink-soft); letter-spacing: 1px; }
+.c-meta { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+.c-foot { margin: 10px 0 0; display: flex; align-items: center; gap: 12px; }
+.c-assess {
+  font-size: 12.5px;
+  border: 1px solid rgba(26, 60, 99, .35);
+  color: var(--ink-main);
+  padding: 1px 10px;
+}
+.c-term { font-size: 12.5px; color: #8494a8; }
+.is-fresh { outline: 2px solid rgba(26, 60, 99, .35); }
+
+/* 课程详情 */
+.cd-intro { margin: 10px 0 0; font-size: 15px; color: var(--ink-soft); }
+.course-block {
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(15, 42, 68, .05);
+  padding: 18px 24px;
+}
+.course-block:nth-child(even) { padding: 20px 26px; }
+.course-block h2 { font-size: 17px; color: var(--ink-main); margin: 0 0 12px; }
+.course-material-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  color: inherit;
+}
+.course-material-row:last-child { border-bottom: none; }
+.course-material-row:hover { text-decoration: none; }
+.course-material-row:hover .row-title { text-decoration: underline; }
+.row-title { font-weight: 600; }
+.row-meta { font-size: 12.5px; color: var(--ink-soft); margin-left: auto; }
+.review-item { padding: 12px 0 14px; border-bottom: 1px dashed var(--line); }
+.review-item:last-child { border-bottom: none; }
+.review-item.is-mine { border-left: 3px solid rgba(26, 60, 99, .25); padding-left: 14px; }
+.review-head { margin: 0 0 6px; font-size: 14.5px; display: flex; gap: 10px; align-items: baseline; }
+.mine-tag { font-size: 12px; color: var(--ink-main); border: 1px solid rgba(26, 60, 99, .35); padding: 0 8px; }
+.review-body { margin: 0; font-size: 14.5px; white-space: pre-wrap; color: var(--ink-deep); }
+
 /* 页脚 */
 .site-footer {
   margin-top: auto;
