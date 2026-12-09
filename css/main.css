@@ -329,6 +329,55 @@ button[type="submit"]:hover { background: var(--ink-deep); }
 .mine-tag { font-size: 12px; color: var(--ink-main); border: 1px solid rgba(26, 60, 99, .35); padding: 0 8px; }
 .review-body { margin: 0; font-size: 14.5px; white-space: pre-wrap; color: var(--ink-deep); }
 
+/* 组队广场 */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 26px 22px;
+}
+.team-card {
+  display: block;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(15, 42, 68, .05);
+  padding: 15px 19px;
+}
+.team-card:nth-child(odd) { padding: 18px 21px 16px; }
+.team-card:nth-child(3n) { padding: 16px 20px 19px; }
+.team-card h3 { font-size: 16.5px; margin: 7px 0 6px; color: var(--ink-deep); }
+.team-card .m-state { margin-left: 10px; }
+.t-foot {
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12.5px;
+  color: #8494a8;
+}
+.t-size { color: var(--ink-main); }
+
+/* 组队详情：申请审核 */
+.app-row { padding: 12px 0 14px; border-bottom: 1px dashed var(--line); }
+.app-row:last-child { border-bottom: none; }
+.app-ops { margin: 8px 0 0; display: flex; align-items: center; gap: 10px; }
+.mini-btn {
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  padding: 4px 14px;
+  background: #fff;
+  border: 1px solid var(--ink-main);
+  color: var(--ink-main);
+}
+.mini-btn:hover { background: rgba(26, 60, 99, .07); }
+.mini-btn.solid { background: var(--ink-main); color: #fff; }
+.mini-btn.solid:hover { background: var(--ink-deep); }
+.mini-btn:disabled { opacity: .5; cursor: default; }
+.app-tag { font-size: 12.5px; border: 1px solid var(--line); padding: 1px 10px; color: var(--ink-soft); }
+.app-tag.accepted { color: var(--good); border-color: rgba(45, 106, 79, .35); }
+.app-tag.rejected { color: var(--warn); border-color: rgba(163, 65, 47, .35); }
+
 /* 页脚 */
 .site-footer {
   margin-top: auto;
