@@ -1,8 +1,8 @@
 // 失物招领列表：类型筛选在前端做；
 // 排序：进行中在前（同组新的在前），已找回/已下架灰化沉底
 const KIND_LABEL = { lost: '丢了东西', found: '捡到东西' };
-const STATE_LABEL = { open: '进行中', resolved: '已找回', closed: '已下架' };
-const STATE_RANK = { open: 0, resolved: 1, closed: 2 };
+const STATE_LABEL = { open: '进行中', resolved: '已找回', closed: '已下架', hidden: '已下架' };
+const STATE_RANK = { open: 0, resolved: 1, closed: 2, hidden: 2 };
 let allItems = [];
 
 // 私有桶图片不暴露真实地址，签 1 小时临时链接给 <img> 用

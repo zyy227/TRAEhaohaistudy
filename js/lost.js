@@ -2,7 +2,7 @@
 // 确认某条认领后：物品自动变 resolved、其余认领自动 rejected（数据库触发器联动，
 // 前端只改认领状态，不碰物品状态和计数器，和阶段4人数联动同思路）
 const KIND_LABEL = { lost: '丢了东西', found: '捡到东西' };
-const STATE_LABEL = { open: '进行中', resolved: '已找回', closed: '已下架' };
+const STATE_LABEL = { open: '进行中', resolved: '已找回', closed: '已下架', hidden: '已下架' };
 const CLAIM_LABEL = { pending: '待确认', accepted: '已确认', rejected: '已拒绝' };
 
 let itemId = null;
