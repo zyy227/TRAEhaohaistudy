@@ -2,7 +2,7 @@
 // Cloudflare Pages 会把 /xxx.html 308 到 /xxx，所有 PRECACHE_URLS 用无后缀地址
 // 以后每次改前端递增 CACHE_VERSION，否则用户看到旧缓存
 
-const CACHE_VERSION = 'haoai-v3';
+const CACHE_VERSION = 'haoai-v4';
 const STATIC_CACHE = `static-${CACHE_VERSION}`;
 
 // 预缓存：install 时逐个 add，单个失败不拖累整体；绝对不要缓存 mediapipe（运行时 cache-first 即可）
